@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Vox News Feed Aggregator</title>
+ <style>
+  /* --- PROFESSIONAL BASE STYLES --- */
+  body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #f4f7f9; /* Light, soft blue-gray background */
+  color: #1c1c1c;
+  line-height: 1.6;
+  }
+  .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  }
+  
+  /* --- HEADER & TITLES --- */
+  header {
+  background-color: #ffffff;
+  padding: 30px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+  border-radius: 6px;
+  }
+  h1 {
+  font-size: 2.4em;
+  font-weight: 700;
+  color: #E31837; /* Vox Red */
+  margin: 0;
+  }
+  #feed-title {
+  font-size: 1em;
+  color: #555;
+  margin-top: 5px;
+  font-style: italic;
+  }
+
+  /* --- ARTICLE GRID LAYOUT --- */
+  #articles-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 0;
+  }
+
+  /* --- ARTICLE CARD STYLING --- */
+  .article {
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Ensure all cards are same height in the grid row */
+  }
+  .article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Image Styling */
+  .article-image {
+  width: 100%;
+  height: 200px; /* Fixed height for image area */
+  overflow: hidden;
+  background-color: #f0f0f0; /* Placeholder background if no image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 0.9em;
+  }
+  .article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+  }
+  .article:hover .article-image img {
+  transform: scale(1.05);
+  }
+
+  /* Content Area */
+  .article-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  }
+  .article h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.25em;
+  line-height: 1.3;
+  }
+  .article a {
+  text-decoration: none;
+  color: #1c1c1c;
+  display: block;
+  transition: color 0.15s;
+  }
+  .article a:hover {
+  color: #E31837;
+  }
+  .article p {
+  color: #555;
+  margin-bottom: 15px;
+  font-size: 0.95em;
+  flex-grow: 1; /* Pushes meta to the bottom */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4; /* Limit to 4 lines for summary */
+  -webkit-box-orient: vertical;
+  }
+  
+  /* Metadata */
+  .article .meta {
+  font-size: 0.8em;
+  color: #777;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  margin-top: auto; /* Aligns meta data to the bottom of the card */
+  }
+
+  /* --- STATUS MESSAGES --- */
+  .loading, .error {
+  grid-column: 1 / -1; /* Span all columns in the grid */
+  font-size: 1.1em;
+  text-align: center;
+  padding: 30px;
+  }
+  .loading {
+  color: #3498db;
+  }
+  .error {
+  color: #c0392b;
+  border: 1px solid #e74c3c;
+  background-color: #fceceb;
+  border-radius: 4px;
+  }
+ </style>
+</head>
+<body>
+
+ <div class="container">
+  <header>
+   <h1>Latest News from
+   <img src="logo.jpg" alt="logo" width="100" height="80"></h1>
+   <div id="feed-title">Vox: Our world has too much noise and too little context. Vox helps you understand what matters.</div>
+  </header>
+  <div id="articles-container">
+   <!-- Article 1 -->
+   <div class="article">
+    <img src="1.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463270" target="_blank" rel="noopener noreferrer">The retro technology connecting kids to their friends</a></h2>
+     <p>This story originally appeared in Kids Today, Vox’s newsletter about kids, for everyone. Sign up here for future editions. A few days ago I talked to Ava, an Indiana fifth-grader, on the phone. I mean the phone phone — Ava’s dad recently installed a landline for her, and she chatted with me using the handset, sitting in her family’s upstairs hallway...</p>
+     <div class="meta">
+      By: Anna North | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 2 -->
+   <div class="article">
+    <img src="2.png" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463452" target="_blank" rel="noopener noreferrer">We shouldn’t let kids be friends with ChatGPT</a></h2>
+     <p>The number of kids getting hurt by AI-powered chatbots is hard to know, but it’s not zero. Yet, for nearly three years, ChatGPT has been free for all ages to access without any guardrails. That sort of changed on Monday, when OpenAI introduced a suite of parental controls...</p>
+     <div class="meta">
+      By: Adam Clark Estes | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 3 -->
+   <div class="article">
+    <img src="3.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463399" target="_blank" rel="noopener noreferrer">Is the cancer surge among younger adults a mirage?</a></h2>
+     <p>Five years ago, when actor Chadwick Boseman died at age 43 from colon cancer, it was a genuine shock. Last summer, when Catherine, Princess of Wales, was diagnosed with cancer at age 42, it was tragic, but it landed a bit differently...</p>
+     <div class="meta">
+      By: Dylan Scott | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 4 -->
+   <div class="article">
+    <img src="4.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463367" target="_blank" rel="noopener noreferrer">Why do bad pasta shapes exist?</a></h2>
+     <p>If I was in a kidnapping situation and needed to subtly signal that something was terribly wrong without alerting my captors, I would loudly declare that farfalle is a fantastic pasta shape...</p>
+     <div class="meta">
+      By: Alex Abad-Santos | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 5 -->
+   <div class="article">
+    <img src="5.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463357" target="_blank" rel="noopener noreferrer">The Supreme Court fight over whether gay and trans people can be “cured,” explained</a></h2>
+     <p>Are therapists protected by the First Amendment during talk therapy sessions with their clients? And are these free speech protections so robust that they prevent the government from regulating talk therapy...</p>
+     <div class="meta">
+      By: Ian Millhiser | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 6 -->
+   <div class="article">
+    <img src="6.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=462226" target="_blank" rel="noopener noreferrer">Hundreds of societies have been in crises like ours. An expert explains how they got out.</a></h2>
+     <p>Anti-establishment parties and politicians are surging in Western Europe and Japan. In the United States, the MAGA movement, led by President Donald Trump, has seized power...</p>
+     <div class="meta">
+      By: Peter Turchin | Published on: October 2, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 7 -->
+   <div class="article">
+    <img src="7.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463479" target="_blank" rel="noopener noreferrer">Elizabeth Warren on why Democrats had to shut down the government</a></h2>
+     <p>At midnight on Wednesday, the federal government shut down. Democrats made good on their promise to vote against a continuing resolution if Republicans didn’t extend expiring Obamacare tax credits...</p>
+     <div class="meta">
+      By: Kelli Wessinger, Sean Rameswaram | Published on: October 1, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 8 -->
+   <div class="article">
+    <img src="8.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463459" target="_blank" rel="noopener noreferrer">Listen to Jane Goodall’s final — and urgent — message</a></h2>
+     <p>Jane Goodall, one of the most influential environmental figures in human history, has died at 91 while doing what she’s done for most of her later years — touring the country to deliver an urgent message...</p>
+     <div class="meta">
+      By: Benji Jones | Published on: October 1, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 9 -->
+   <div class="article">
+    <img src="9.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463408" target="_blank" rel="noopener noreferrer">The real reason Democrats forced a government shutdown</a></h2>
+     <p>Uncle Sam has closed up shop. The federal government shut down on Wednesday, as Congress failed to extend its annual appropriations...</p>
+     <div class="meta">
+      By: Eric Levitz | Published on: October 1, 2025
+     </div>
+    </div>
+   </div>
+
+   <!-- Article 10 -->
+   <div class="article">
+    <img src="10.jpg" alt="">
+    <div class="article-content">
+     <h2><a href="https://www.vox.com/?p=463384" target="_blank" rel="noopener noreferrer">The Democrats’ shutdown strategy is terrible. Here’s a better one.</a></h2>
+     <p>As of 12:01 am ET, the US federal government has been shut down. Workers deemed “nonessential” are staying at home...</p>
+     <div class="meta">
+      By: Zack Beauchamp | Published on: October 1, 2025
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <script>
+  // Static content loaded; no fetch needed for this demo version.
+  // If you want dynamic fetching, the original script can be re-enabled.
+  console.log('Vox News Feed loaded successfully for October 2, 2025.');
+ </script>
+
+</body>
+</html>
